@@ -1,0 +1,48 @@
+@if (usuario(); as u) {
+
+  <h1>Olá, {{ u.firstName }}</h1>
+
+  <div class="cartao">
+    @if (u.image) {
+      <img class="foto" [src]="u.image" [alt]="'Foto de ' + u.firstName" />
+    }
+    <p><strong>Nome:</strong> {{ u.firstName }} {{ u.lastName }}</p>
+    <p><strong>Usuário:</strong> {{ u.username }}</p>
+    <p><strong>E-mail:</strong> {{ u.email }}</p>
+    <button type="button" (click)="sair()">Sair</button>
+  </div>
+
+  <form class="cartao" (ngSubmit)="buscarCep()">
+    <h2>Buscar CEP</h2>
+
+    <label>CEP
+      <input name="cep" [(ngModel)]="cep" placeholder="40020-000" />
+    </label>
+
+    <button type="submit" [disabled]="buscando()">
+      {{ buscando() ? 'Buscando...' : 'Buscar' }}
+    </button>
+
+    @if (erroCep()) {
+      <p class="erro">{{ erroCep() }}</p>
+    }
+
+    @if (endereco(); as e) {
+      <div class="endereco">
+        <p><strong>Logradouro:</strong> {{ e.rua || 'Não informado' }}</p>
+        <p><strong>Bairro:</strong> {{ e.bairro || 'Não informado' }}</p>
+        <p><strong>Cidade:</strong> {{ e.cidade }} / {{ e.uf }}</p>
+      </div>
+    }
+  </form>
+
+} @else if (erroPerfil()) {
+
+  <h1>Perfil</h1>
+  <p class="erro">{{ erroPerfil() }}</p>
+
+} @else {
+
+  <p>Carregando...</p>
+
+}
